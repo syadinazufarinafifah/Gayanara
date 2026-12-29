@@ -1,3 +1,18 @@
+# Gayanara: RFM, Retention & Customer Satisfaction Analysis
+
+![Gambar 5](gambar%205.png)
+
+# Table Of Content
+
+1. [Business Understanding](#business-understanding)
+2. [Data Source](#data-source)
+3. [Cloud Environment & Tech Stack](#cloud-environment--tech-stack)
+4. [Data Cleaning](#data-cleaning)
+5. [Analysis Method & Feature Engineering](#analysis-method--feature-engineering)
+6. [Dashboard](#dashboard)
+7. [Key Findings](#key-findings)
+8. [Insight & Recommendation](#insight--business-recommendation)
+
 # Business Understanding
 
 ### Business Background
@@ -8,16 +23,23 @@ To enhance the shopping experience, Gayanara provides a customer review and rati
 
 ### Business Problem
 
-- **Potential Inactivity Among High-Value Customers Threatens Future Revenue** Several high-value customer segments show signs of prolonged inactivity or declining purchasing engagement, potentially threatening Gayanara's future revenue if these customers are not effectively retained or reactivated.
+- **Potential Inactivity Among High-Value Customers Threatens Future Revenue**
+
+    Several high-value customer segments show signs of prolonged inactivity or declining purchasing engagement, potentially threatening Gayanara's future revenue if these customers are not effectively retained or reactivated.
+
 ### Project Objectives
 
-- **Retention & RFM** To identify high-value customer segments showing potential inactivity by analyzing RFM metrics, purchasing behavior, product preferences, and customer satisfaction. The analysis aims to uncover customer retention risks and provide actionable recommendations to improve customer engagement and protect future revenue.
+- **Retention & RFM**
+
+  To identify high-value customer segments showing potential inactivity by analyzing RFM metrics, purchasing behavior, product preferences, and customer satisfaction. The analysis aims to uncover customer retention risks and provide actionable recommendations to improve customer engagement and protect future revenue.
+
 ### Key Business Question
 
 - Which RFM segments contribute the most revenue yet are in the most concerning condition?
 - Which product categories contribute the most revenue within each RFM segment and how can this be leveraged for personalization?
 - Is there an association between how recently customers made a purchase and how frequently they purchase?
 - How does customer satisfaction vary across RFM segments, and is there an association between customer satisfaction and purchasing value?
+  
 # Data Source
 
 **Platform:** Ngulik Data Dataset
@@ -46,7 +68,7 @@ To enhance the shopping experience, Gayanara provides a customer review and rati
 
 #### 1. Overview
 
-The data cleaning process was performed using Python and Pandas to improve data consistency, validate data integrity, and prepare the datasets for further analysis.
+The data cleaning process was performed using Python (Pandas, NumPy) to improve data consistency, validate data integrity, and prepare the datasets for further analysis.
 
 The project involved five datasets: customers, orders, order_items, products, and reviews, containing 10,586 records in total.
 
@@ -58,15 +80,15 @@ The project involved five datasets: customers, orders, order_items, products, an
 
 | Column            | Cleaning / Treatment                                                                                                                                                                                  |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| customer_id       | Retained as a unique customer identifier. Checked for duplicate and NULL values.                                                                                                                      |
-| name              | Retained as provided.                                                                                                                                                                                 |
-| email             | Retained as provided.                                                                                                                                                                                 |
-| phone             | Converted from numeric to string data type because phone numbers are identifiers, not numerical values. The 40 missing values were retained as NULL rather than replaced with fabricated information. |
-| city              | Leading and trailing whitespace removed to improve consistency.                                                                                                                                       |
-| province          | Leading and trailing whitespace removed to improve consistency.                                                                                                                                       |
-| registration_date | Converted to datetime format to support date-based analysis.                                                                                                                                          |
-| gender            | Leading and trailing whitespace removed.                                                                                                                                                              |
-| age_group         | Leading and trailing whitespace removed.                                                                                                                                                              |
+| `customer_id`       | Retained as a unique customer identifier. Checked for duplicate and NULL values.                                                                                                                      |
+| `name`              | Retained as provided.                                                                                                                                                                                 |
+| `email`             | Retained as provided.                                                                                                                                                                                 |
+| `phone`             | Converted from numeric to string data type because phone numbers are identifiers, not numerical values. The 40 missing values were retained as NULL rather than replaced with fabricated information. |
+| `city`              | Leading and trailing whitespace removed to improve consistency.                                                                                                                                       |
+| `province`          | Leading and trailing whitespace removed to improve consistency.                                                                                                                                       |
+| `registration_date` | Converted to datetime format to support date-based analysis.                                                                                                                                          |
+| `gender`            | Leading and trailing whitespace removed.                                                                                                                                                              |
+| `age_group`         | Leading and trailing whitespace removed.                                                                                                                                                              |
 
 #### Key data quality decision:
 
@@ -78,38 +100,36 @@ Missing phone numbers were retained as NULL because no reliable information was 
 
 | Column              | Cleaning / Treatment                                                                                                                    |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| order_id            | Retained as the primary transaction identifier. Checked for duplicate and NULL values.                                                  |
-| customer_id         | Validated against customers.customer_id to ensure every transaction references an existing customer.                                    |
-| order_date          | Converted to datetime format for time-based analysis and RFM calculations.                                                              |
-| total_amount_idr    | Retained as the original transaction amount after discount. Checked for negative values and reconciled against order item subtotals.    |
-| shipping_city       | Leading and trailing whitespace removed. Retained separately from the customer's registered city because shipping addresses may differ. |
-| shipping_province   | Leading and trailing whitespace removed. Retained separately from the customer's registered province.                                   |
-| shipping_cost_idr   | Retained as the original shipping cost and checked for negative values.                                                                 |
-| payment_method      | Leading and trailing whitespace removed to improve categorical consistency.                                                             |
-| order_status        | Leading and trailing whitespace removed and values standardized to lowercase.                                                           |
-| promo_code          | Missing values retained as NULL because they represent transactions without a recorded promotional code.                                |
-| discount_amount_idr | Missing values replaced with 0, representing transactions without a discount.                                                           |
+| `order_id`            | Retained as the primary transaction identifier. Checked for duplicate and NULL values.                                                  |
+| `customer_id`         | Validated against customers.customer_id to ensure every transaction references an existing customer.                                    |
+| `order_date`          | Converted to datetime format for time-based analysis and RFM calculations.                                                              |
+| `total_amount_idr`    | Retained as the original transaction amount after discount. Checked for negative values and reconciled against order item subtotals.    |
+| `shipping_city`       | Leading and trailing whitespace removed. Retained separately from the customer's registered city because shipping addresses may differ. |
+| `shipping_province`   | Leading and trailing whitespace removed. Retained separately from the customer's registered province.                                   |
+| `shipping_cost_idr`   | Retained as the original shipping cost and checked for negative values.                                                                 |
+| `payment_method`      | Leading and trailing whitespace removed to improve categorical consistency.                                                             |
+| `order_status`        | Leading and trailing whitespace removed and values standardized to lowercase.                                                           |
+| `promo_code`          | Missing values retained as NULL because they represent transactions without a recorded promotional code.                                |
+| `discount_amount_idr` | Missing values replaced with 0, representing transactions without a discount.                                                           |
 
 #### Key data quality decisions:
 
 1. Missing values in promo_code were retained as NULL, while missing values in discount_amount_idr were replaced with 0.
 2. Transaction amounts were reconciled using the following business rule:
 #### Order Total = SUM(Item Subtotal) - Discount Amount
-
 3. All 3,000 orders passed the initial reconciliation check.
 4. Orders with different shipping locations from registered customer locations were retained because customers may use alternative delivery addresses.
 5. Orders dated before customer registration dates **were flagged for further investigation** **rather than automatically modified**.
 
-**For RFM analysis, only transactions with delivered status will be included.** Other transaction statuses remain in the cleaned dataset for reference and further investigation.
+**For RFM analysis, only transactions with delivered status will be included.** 
+Other transaction statuses remain in the cleaned dataset for reference and further investigation.
 
-#### C. `order items`
+#### C. `order_items`
 
 **Purpose:** Validate product-level transaction details and ensure consistency between quantities, prices, and subtotals.
 
 | Column           | Cleaning / Treatment                                                                         |
 | ---------------- | -------------------------------------------------------------------------------------------- |
-| Column           | Cleaning / Treatment                                                                         |
-| ---              | ---                                                                                          |
 | `item_id`        | Retained as the primary key. Checked for duplicate and NULL values.                          |
 | `order_id`       | Validated against `orders.order_id` to ensure every item belongs to an existing transaction. |
 | `product_id`     | Validated against `products.product_id` to ensure every item references an existing product. |
@@ -125,15 +145,15 @@ Missing phone numbers were retained as NULL because no reliable information was 
 
 | Column       | Cleaning / Treatment                                                                                                                                                |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| product_id   | Retained as the primary product identifier. Checked for duplicate and NULL values.                                                                                  |
-| name         | Retained as provided.                                                                                                                                               |
-| category     | Standardized using an explicit mapping to consolidate inconsistent capitalization and Indonesian-English category names.                                            |
-| sub_category | Leading and trailing whitespace removed.                                                                                                                            |
-| price_idr    | Retained as the original product price.                                                                                                                             |
-| stock        | Retained as the original stock quantity.                                                                                                                            |
-| brand        | Leading and trailing whitespace removed.                                                                                                                            |
-| material     | Leading and trailing whitespace removed. The 9 missing values were retained as NULL because the actual material could not be reliably determined.                   |
-| avg_rating   | Retained as provided. Differences between this field and the average rating calculated from the available review records were documented for further investigation. |
+| `product_id` | Retained as the primary product identifier. Checked for duplicate and NULL values.                                                                                  |
+| `name`       | Retained as provided.                                                                                                                                               |
+| `category`   | Standardized using an explicit mapping to consolidate inconsistent capitalization and Indonesian-English category names.                                            |
+| `sub_category`| Leading and trailing whitespace removed.                                                                                                                            |
+| `price_idr`   | Retained as the original product price.                                                                                                                             |
+| `stock`       | Retained as the original stock quantity.                                                                                                                            |
+| `brand`       | Leading and trailing whitespace removed.                                                                                                                            |
+| `material`    | Leading and trailing whitespace removed. The 9 missing values were retained as NULL because the actual material could not be reliably determined.                   |
+| `avg_rating`  | Retained as provided. Differences between this field and the average rating calculated from the available review records were documented for further investigation. |
 
 #### Category standardization:
 
@@ -150,7 +170,7 @@ Missing phone numbers were retained as NULL because no reliable information was 
 
 #### Key data quality decision:
 
-The avg_rating column was not overwritten with ratings calculated from the reviews table. Differences may arise because the two fields could represent different review populations or calculation periods. Further investigation is required before treating them as equivalent metrics.
+- The avg_rating column was not overwritten with ratings calculated from the reviews table. Differences may arise because the two fields could represent different review populations or calculation periods. Further investigation is required before treating them as equivalent metrics.
 
 #### E. `reviews`
 
@@ -158,15 +178,14 @@ The avg_rating column was not overwritten with ratings calculated from the revie
 
 | Column        | Cleaning / Treatment                                                                                                                                               |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| review_id     | Retained as the primary review identifier. Checked for duplicate and NULL values.                                                                                  |
-| order_id      | Validated against orders.order_id to ensure every review references an existing transaction.                                                                       |
-| product_id    | Validated against products.product_id to ensure every review references an existing product.                                                                       |
-| customer_id   | Validated against customers.customer_id and checked against the customer associated with the referenced order.                                                     |
-| rating        | Validated to ensure all ratings fall within the range of 1 to 5.                                                                                                   |
-| review_text   | Missing values were retained as NULL. Records without review text remain usable for numerical rating analysis but are excluded from text-based sentiment analysis. |
-| review_date   | Converted to datetime format and checked against the corresponding order date.                                                                                     |
-| helpful_count | Retained as provided.                                                                                                                                              |
-
+| `review_id`    | Retained as the primary review identifier. Checked for duplicate and NULL values.                                                                                  |
+| `order_id`     | Validated against orders.order_id to ensure every review references an existing transaction.                                                                       |
+| `product_id`   | Validated against products.product_id to ensure every review references an existing product.                                                                       |
+| `customer_id`  | Validated against customers.customer_id and checked against the customer associated with the referenced order.                                                     |
+| `rating`       | Validated to ensure all ratings fall within the range of 1 to 5.                                                                                                   |
+| `review_text`  | Missing values were retained as NULL. Records without review text remain usable for numerical rating analysis but are excluded from text-based sentiment analysis. |
+| `review_date`  | Converted to datetime format and checked against the corresponding order date.                                                                                     |
+| `helpful_count`| Retained as provided.                                                                                                                                              |
 #### Key data quality decisions:
 
 - The 120 missing review_text values were not removed because their associated rating information remains valuable for customer satisfaction analysis.
@@ -241,6 +260,8 @@ RFM metrics are computed from orders_cleaned and order_items_cleaned filtered to
 | `value_summary`               | Average CLV, total revenue, total orders, average Recency, average Frequency, and average Monetary per segment | Revenue-at-risk quantification |
 | `customer_satisfaction`       | Satisfaction group (low, neutral, and high) based on average customer rating per segment                       | Customer satisfaction analysis |
 
+# Dashboard
+
 # Key Findings
 
 ### 1. 6.4x Longer Recency Among Loyal Customers
@@ -266,8 +287,14 @@ Gayanara Fashion Store generates a significant portion of its revenue from high-
 
 #### The Insights:
 
-- **High-value customers contribute significantly to revenue.** Loyal Customers (108 customers) and Champions (72 customers) generate a combined revenue of **Rp407 million** **(46.4% of total revenue)**. However, Loyal Customers have a significantly higher average Recency of **146 days**, compared to only **23 days** for Champions. This 6.4-fold difference suggests that purchasing activity among Loyal Customers is considerably less recent, highlighting the need for proactive retention efforts before their engagement declines further.
-- **A substantial portion of revenue comes from potentially inactive customer segments.** At Risk, Can't Lose Them, and Hibernating customers collectively contribute **Rp270 million** **(30.7% of total revenue)**. This indicates that a considerable share of revenue is associated with segments requiring retention or reactivation strategies to protect existing customer value.
+- **High-value customers contribute significantly to revenue.**
+
+    Loyal Customers (108 customers) and Champions (72 customers) generate a combined revenue of **Rp407 million** **(46.4% of total revenue)**. However, Loyal Customers have a significantly higher average Recency of **146 days**, compared to only **23 days** for Champions. This 6.4-fold difference suggests that purchasing activity among Loyal Customers is considerably less recent, highlighting the need for proactive retention efforts before their engagement declines further.
+
+- **A substantial portion of revenue comes from potentially inactive customer segments.**
+
+    At Risk, Can't Lose Them, and Hibernating customers collectively contribute **Rp270 million** **(30.7% of total revenue)**. This indicates that a considerable share of revenue is associated with segments requiring retention or reactivation strategies to protect existing customer value.
+
 **Note:** *The analysis emphasizes customer retention monitoring, not revenue loss estimation.*
 
 ### 2. 421 Days Between Orders, Yet Potential Loyalists Remain Recently Active
@@ -293,10 +320,15 @@ Customer purchasing behavior varies across segments, as recent purchasing activi
 
 #### The Insights:
 
-- **Recent purchases do not necessarily indicate strong purchasing frequency.** Champions and Loyal Customers demonstrate relatively high purchase frequency, averaging approximately 4.1 orders per customer. However, Potential Loyalists have a relatively recent average Recency of 67 days but average only 2.3 orders per customer. New Customers and Promising also show lower purchase frequency, averaging approximately 1.1 orders per customer. This indicates that recent purchasing activity alone does not necessarily reflect established repeat-purchasing behavior. In particular, New Customers, Promising, and Potential Loyalists represent opportunities to encourage repeat purchases and strengthen customer engagement.
-- **Customer value and purchase intervals do not always move together.** Champions generate the highest average total spending per customer, reaching Rp2.29 million during the analysis period, followed by Can't Lose Them (Rp1.84 million), while Loyal Customers contribute an average of Rp2.24 million per customer. Interestingly, Champions have an average of 253 days between orders, compared to 211 days for Loyal Customers. Potential Loyalists show an even longer interval of 421 days, despite having a relatively recent average Recency of 67 days.
+- **Recent purchases do not necessarily indicate strong purchasing frequency.**
 
-This suggests that customer value and purchasing consistency should be assessed separately. A longer historical purchase interval does not automatically mean a customer currently has low value or is inactive.
+    Champions and Loyal Customers demonstrate relatively high purchase frequency, averaging approximately 4.1 orders per customer. However, Potential Loyalists have a relatively recent average Recency of 67 days but average only 2.3 orders per customer. New Customers and Promising also show lower purchase frequency, averaging approximately 1.1 orders per customer. This indicates that recent purchasing activity alone does not necessarily reflect established repeat-purchasing behavior. In particular, New Customers, Promising, and Potential Loyalists represent opportunities to encourage repeat purchases and strengthen customer engagement.
+
+- **Customer value and purchase intervals do not always move together.**
+
+    Champions generate the highest average total spending per customer, reaching Rp2.29 million during the analysis period, followed by Can't Lose Them (Rp1.84 million), while Loyal Customers contribute an average of Rp2.24 million per customer. Interestingly, Champions have an average of 253 days between orders, compared to 211 days for Loyal Customers. Potential Loyalists show an even longer interval of 421 days, despite having a relatively recent average Recency of 67 days.
+
+- This suggests that customer value and purchasing consistency should be assessed separately. A longer historical purchase interval does not automatically mean a customer currently has low value or is inactive.
 
 #### Why It Matters
 
@@ -318,12 +350,19 @@ Customer reviews indicate generally positive satisfaction across several RFM seg
 
 #### The Insights:
 
-- **High-value customer segments do not consistently achieve high positive** **review rates.** Despite their strong contribution to historical customer revenue, Champions and Loyal Customers record positive review rates of only **72.07% and 70.89%**, respectively. This means approximately 28–29% of their reviews are neutral or negative.
+- **High-value customer segments do not consistently achieve high positive** **review rates.**
 
-Meanwhile, Can't Lose Them records a higher positive review rate of 77.08%, and New Customers lead with 84.62%. This suggests that high customer value does not automatically translate into consistently positive customer experiences. The remaining neutral and negative reviews among Champions and Loyal Customers may provide opportunities to identify and address customer experience issues.
+    Despite their strong contribution to historical customer revenue, Champions and Loyal Customers record positive review rates of only **72.07% and 70.89%**, respectively. This means approximately 28–29% of their reviews are neutral or negative.
+    Meanwhile, Can't Lose Them records a higher positive review rate of 77.08%, and New Customers lead with 84.62%. This suggests that high customer value does not automatically translate into consistently positive customer experiences. The remaining neutral and negative reviews among Champions and Loyal Customers may provide opportunities to identify and address customer experience issues.
 
-- **Hibernating customers show the weakest review sentiment among the** **reported segments.** Hibernating customers record positive review rate at **69.59%** and the highest negative review rate at **18.71%**. This pattern may indicate customer experience issues that deserve further investigation, particularly given the segment's relatively long average Recency of 597 days from the previous analysis. However, reviews alone cannot establish whether dissatisfaction caused customers to become inactive.
-- **Higher customer satisfaction does not necessarily indicate stronger** **purchasing activity.** High Satisfaction is the largest customer group, consisting of **443 customers**, with an average rating of 4.52. However, Neutral Satisfaction customers demonstrate stronger purchasing metrics despite having lower ratings.
+- **Hibernating customers show the weakest review sentiment among the** **reported segments.**
+
+    Hibernating customers record positive review rate at **69.59%** and the highest negative review rate at **18.71%**. This pattern may indicate customer experience issues that deserve further investigation, particularly given the segment's relatively long average Recency of 597 days from the previous analysis. However, reviews alone cannot establish whether dissatisfaction caused customers to become inactive.
+
+- **Higher customer satisfaction does not necessarily indicate stronger** **purchasing activity.**
+
+    High Satisfaction is the largest customer group, consisting of **443 customers**, with an average rating of 4.52. However, Neutral Satisfaction customers demonstrate stronger purchasing metrics despite having lower ratings.
+
 #### Why It Matters
 
 - High-value customers still have room for customer experience improvement.
@@ -341,19 +380,20 @@ Meanwhile, Can't Lose Them records a higher positive review rate of 77.08%, and 
 #### The Insight:
 
 - **Premium Profile**
-Dress is a recurring top-performing product category across Champions and Loyal Customers. However, their purchasing patterns differ: Champions show stronger revenue contributions from Dress, Shirt, and T-Shirt, while Loyal Customers generate higher contributions from Jacket, Dress, and Accessories.
+
+    Dress is a recurring top-performing product category across Champions and Loyal Customers. However, their purchasing patterns differ: Champions show stronger revenue contributions from Dress, Shirt, and T-Shirt, while Loyal Customers generate higher contributions from Jacket, Dress, and Accessories.
 
 #### Why It Matters:
 
-Premium customers do not necessarily share identical product preferences. Historical purchasing behavior can be used to develop more relevant product recommendations and personalized retention campaigns for each RFM segment.
+    Premium customers do not necessarily share identical product preferences. Historical purchasing behavior can be used to develop more relevant product recommendations and personalized retention campaigns for each RFM segment.
 
 - **Entry-Level Profile**
 
-Accessories account for 51.34% of Promising segment revenue, making them a dominant product category within this segment. In contrast, New Customers generate their highest category revenue contributions from Pants (28.37%) and Jacket (27.88%).
+    Accessories account for 51.34% of Promising segment revenue, making them a dominant product category within this segment. In contrast, New Customers generate their highest category revenue contributions from Pants (28.37%) and Jacket (27.88%).
 
 #### Why It Matters:
 
-Entry-Level customers demonstrate different product purchasing patterns. **These insights** **create opportunities for targeted cross-selling and product recommendations to encourage repeat purchases and strengthen customer engagement.**
+    Entry-Level customers demonstrate different product purchasing patterns. **These insights** **create opportunities for targeted cross-selling and product recommendations to encourage repeat purchases and strengthen customer engagement.**
 
 # Insight & Business Recommendation
 
@@ -379,10 +419,7 @@ Champions and Loyal Customers are important revenue contributors, generating app
 | Exit Criteria — Scale Up   | Expand the program if the treatment group demonstrates a meaningful improvement in repeat purchase rate while maintaining healthy AOV and other guardrail metrics.                        |
 | Exit Criteria — Reevaluate | Reassess customer engagement strategies, recommendation relevance, and communication timing if the observed improvement is not practically meaningful or guardrail metrics deteriorate.   |
 
-**Note:** A 270-day conversion window is proposed based on the historical average days between orders
-
-of the target segments. Champions have an average purchase interval of 253 days, while Loyal Customers have an average of 211 days.
-
+**Note:** A 270-day conversion window is proposed based on the historical average days between orders of the target segments. Champions have an average purchase interval of 253 days, while Loyal Customers have an average of 211 days.
 The proposed 270-day observation period exceeds both historical averages, providing a longer timeframe to evaluate repeat purchasing behavior among high-value customers.
 
 #### P1 – Personalized Win-Back Campaign (At Risk and Can’t Lose Them)
