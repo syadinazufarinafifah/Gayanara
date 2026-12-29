@@ -359,7 +359,7 @@ Customer reviews indicate generally positive satisfaction across several RFM seg
     Despite their strong contribution to historical customer revenue, Champions and Loyal Customers record positive review rates of only **72.07% and 70.89%**, respectively. This means approximately 28–29% of their reviews are neutral or negative.
     Meanwhile, Can't Lose Them records a higher positive review rate of 77.08%, and New Customers lead with 84.62%. This suggests that high customer value does not automatically translate into consistently positive customer experiences. The remaining neutral and negative reviews among Champions and Loyal Customers may provide opportunities to identify and address customer experience issues.
 
-- **Hibernating customers show the weakest review sentiment among the** **reported segments.**
+- **Hibernating customers show the highest negative review sentiment among the** **reported segments.**
 
     Hibernating customers record positive review rate at **69.59%** and the highest negative review rate at **18.71%**. This pattern may indicate customer experience issues that deserve further investigation, particularly given the segment's relatively long average Recency of 597 days from the previous analysis. However, reviews alone cannot establish whether dissatisfaction caused customers to become inactive.
 
@@ -372,6 +372,7 @@ Customer reviews indicate generally positive satisfaction across several RFM seg
 - High-value customers still have room for customer experience improvement.
 - Inactive customers may require both retention and experience evaluation.
 - Customer satisfaction alone is not sufficient to measure customer value.
+
 **Note:** Rating percentages are calculated based on the total number of reviews within each customer segment, rather than the number of individual customers.
   
 ### 4. Different Product Category Revenue Patterns Across Customer Tiers
@@ -413,12 +414,12 @@ Champions and Loyal Customers are important revenue contributors, generating app
 | Sub-buckets                | Champions: Dress, Shirt, and T-Shirt. Loyal Customers: Jacket, Dress, and Accessories.                                                                                                    |
 | Randomization              | Independent 50/50 randomization within each RFM segment.                                                                                                                                  |
 | Group A (Control)          | Standard customer communication containing general store updates and collection information.                                                                                              |
-| Group B (Treatment)        | Personalized retention communication featuring relevant new collections, product recommendations, cross-selling products.                                                                 |
+| Group B (Treatment)        | Personalized retention communication featuring relevant new collections, product recommendations, and store updates.                                                                 |
 | Campaign Period            | Initial campaign rollout during Weeks 1–3.                                                                                                                                                |
 | Conversion Window          | 270 days after campaign launch (proposed observation period).                                                                                                                             |
 | Primary Metric             | 270-Day Repeat Purchase Rate.                                                                                                                                                             |
 | AOV Reference              | Rp. 559.972 (Champions) and Rp. 545.173 (Loyal Customers) calculated from segment transaction data.                                                                                       |
-| Guardrail Metrics          | Average Revenue per Customer, Discount-to-Revenue Ratio, Cancellation & Return Rate.                                                                                                      |
+| Guardrail Metrics          | Average Revenue per Customer, Discount-to-Revenue Ratio, Cancellation & Return Rate, Average Rating.                                                                                                      |
 | Success Threshold          | An increase in the 270-Day Repeat Purchase Rate in the treatment group compared with the control group, evaluated based on effect size, statistical significance, and business relevance. |
 | Exit Criteria — Scale Up   | Expand the program if the treatment group demonstrates a meaningful improvement in repeat purchase rate while maintaining healthy AOV and other guardrail metrics.                        |
 | Exit Criteria — Reevaluate | Reassess customer engagement strategies, recommendation relevance, and communication timing if the observed improvement is not practically meaningful or guardrail metrics deteriorate.   |
@@ -428,7 +429,7 @@ The proposed 270-day observation period exceeds both historical averages, provid
 
 #### P1 – Personalized Win-Back Campaign (At Risk and Can’t Lose Them)
 
-At Risk and Can't Lose Them collectively generate approximately Rp178 million, representing 20.3% of GAYANARA's total historical revenue.
+At Risk and Can't Lose Them collectively generate approximately Rp178 million, representing 20.3% of Gayanara's total historical revenue.
 
 Among these segments, At Risk and Can't Lose Them customers have average Recency values of 427 days and 584 days, respectively. Despite their prolonged inactivity, these customers have previously contributed meaningful historical revenue. This creates an opportunity to recover purchasing engagement through targeted win-back campaigns.
 
@@ -440,12 +441,12 @@ Among these segments, At Risk and Can't Lose Them customers have average Recency
 | Sub-buckets                | Can’t Lose Them: Accessories, Dress, Jacket. At Risk: Jacket, Shirt, T-Shirt                                                                                                          |
 | Randomization              | Independent 50/50 randomization within each RFM segment.                                                                                                                              |
 | Group A (Control)          | Generic win-back email containing general store updates and promotional information.                                                                                                  |
-| Group B (Treatment)        | Personalized comeback email featuring previously purchased product categories, relevant product recommendations, and time-limited category-specific reactivation vouchers.            |
+| Group B (Treatment)        | Personalized comeback email featuring previously purchased product categories, relevant product recommendations, cross-selling products or bundling products and time-limited category-specific reactivation vouchers.            |
 | Campaign Period            | Initial campaign rollout during Weeks 1–3.                                                                                                                                            |
 | Conversion Window          | 30 days after campaign delivery.                                                                                                                                                      |
 | Primary Metric             | 30-Day Reactivation Rate.                                                                                                                                                             |
 | AOV Reference              | Rp. 547.652 (Can’t Lose Them) and Rp. 538.165 (At Risk) calculated from segment transaction data.                                                                                     |
-| Guardrail Metrics          | Discount-to-Revenue Ratio, AOV, Cancellation & Return Rate                                                                                                                            |
+| Guardrail Metrics          | Discount-to-Revenue Ratio, AOV, Cancellation & Return Rate, and Average Rating.                                                                                                                        |
 | Success Threshold          | An increase in the 30-Day Reactivation Rate in the treatment group compared with the control group, evaluated based on effect size, statistical significance, and business relevance. |
 | Exit Criteria — Scale Up   | Expand the campaign if the treatment group demonstrates a meaningful improvement in reactivation rate and generates transactions with acceptable AOV and promotional efficiency.      |
 | Exit Criteria — Reevaluate | Reassess the campaign if reactivation improvement is not practically meaningful, promotional costs become excessive, or transaction quality deteriorates.                             |
@@ -454,7 +455,7 @@ Among these segments, At Risk and Can't Lose Them customers have average Recency
 
 New Customers and Potential Loyalist represent customer segments with opportunities to develop stronger purchasing engagement.
 
-New Customers have an average purchase frequency of approximately 1.08 orders, indicating an opportunity to encourage their second purchase. Meanwhile, Potential Loyalist customers have an average purchase frequency of 2.32 orders, suggesting that further engagement initiatives may help strengthen their repeat purchasing behavior.
+New Customers have an average purchase frequency of approximately 1.1 orders, indicating an opportunity to encourage their second purchase. Meanwhile, Potential Loyalist customers have an average purchase frequency of 2.3 orders, suggesting that further engagement initiatives may help strengthen their repeat purchasing behavior.
 
 The program aims to develop early-stage customer relationships through relevant product recommendations, complementary product discovery, and personalized purchase incentives.
 
@@ -469,7 +470,7 @@ The program aims to develop early-stage customer relationships through relevant 
 | Primary Metric — New Customers      | Second Purchase Conversion Rate.                                                                                                                                                               |
 | Primary Metric — Potential Loyalist | Repeat Purchase Rate.                                                                                                                                                                          |
 | AOV Reference                       | Rp. 397.634 (Potential Loyalist) and Rp. 403.811 (New Customers) calculated from segment transaction data.                                                                                     |
-| Guardrail Metrics                   | Average Order Value, Discount-to-Revenue Ratio, Cancellation & Return Rate.                                                                                                                    |
+| Guardrail Metrics                   | Average Order Value, Discount-to-Revenue Ratio, Cancellation & Return Rate, and Average Rating.                                                                                                                                 |
 | Success Threshold                   | An increase in the relevant repeat-purchase metric in the treatment group compared with the control group, evaluated based on effect size, statistical significance, and business relevance.   |
 | Exit Criteria — Scale Up            | Expand the program if the treatment group demonstrates a meaningful improvement in the relevant purchasing metric while maintaining acceptable AOV and other guardrail performance.            |
 | Exit Criteria — Reevaluate          | Reassess customer targeting, recommendation relevance, campaign timing, and promotional incentives if the observed improvement is not practically meaningful or guardrail metrics deteriorate. |
