@@ -40,7 +40,7 @@ To enhance the shopping experience, Gayanara provides a customer review and rati
 
 **Tools:** SQL (MySQL) · Python (Pandas, NumPy) · Google Colab · Power BI
 
-![Data Analytics Workflow](gambar 1.png)
+![Gambar 1](gambar%201.png)
 
 # Data Cleaning
 
@@ -249,7 +249,7 @@ RFM metrics are computed from orders_cleaned and order_items_cleaned filtered to
 
 Gayanara Fashion Store generates a significant portion of its revenue from high-value customer segments. However, differences in purchasing recency indicate a potential retention concern that requires further attention.
 
-![Revenue Contribution](gambar 2.png)
+![Gambar 2](gambar%202.png)
 
 | Customer Segment   | Unique Users | Revenue (Juta/Million) | Revenue Contribution (%) | Avg Recency |
 | ------------------ | ------------ | ---------------------- | ------------------------ | ----------- |
@@ -276,6 +276,8 @@ Gayanara Fashion Store generates a significant portion of its revenue from high-
 
 Customer purchasing behavior varies across segments, as recent purchasing activity does not always indicate frequent purchases or consistent buying patterns. Differences in purchase frequency, transaction intervals, and customer value reveal distinct opportunities for customer engagement and retention.
 
+![Gambar 3](gambar%203.png)
+
 | Customer Segments  | Total Orders | AOV         | Avg CLV       | Avg Days Between Orders |
 | ------------------ | ------------ | ----------- | ------------- | ----------------------- |
 | Champions          | 295          | Rp. 559.972 | Rp. 2.294.331 | 253                     |
@@ -299,9 +301,12 @@ This suggests that customer value and purchasing consistency should be assessed 
 #### Why It Matters
 
 - The differences in purchasing frequency, recency, and transaction intervals indicate that customer value does not always translate into consistent purchasing behavior. Without differentiated engagement strategies, the business may miss opportunities to convert recent customers into repeat buyers, maintain high-value customer relationships, and reactivate inactive customers.
+  
 ### 3. Approximately 28–29% of Reviews from High-Value Segments Are Not Positive
 
 Customer reviews indicate generally positive satisfaction across several RFM segments. However, positive ratings remain below 80% among key high-value segments, while comparisons across satisfaction groups reveal that higher satisfaction does not necessarily correspond to stronger purchasing activity.
+
+![Gambar 4](gambar%204.png)
 
 | Metrics                     | Low Satisfaction | Neutral Satisfaction | High Satisfaction |
 | --------------------------- | ---------------- | -------------------- | ----------------- |
@@ -325,6 +330,7 @@ Meanwhile, Can't Lose Them records a higher positive review rate of 77.08%, and 
 - Inactive customers may require both retention and experience evaluation.
 - Customer satisfaction alone is not sufficient to measure customer value.
 **Note:** Rating percentages are calculated based on the total number of reviews within each customer segment, rather than the number of individual customers.
+  
 ### 4. Different Product Category Revenue Patterns Across Customer Tiers
 
 | Profile     | RFM Segments                                         | Top Categories                             |
