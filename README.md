@@ -385,11 +385,11 @@ Customer reviews indicate generally positive satisfaction across several RFM seg
 
 #### Why It Matters:
 
-    Premium customers do not necessarily share identical product preferences. Historical purchasing behavior can be used to develop more relevant product recommendations and personalized retention campaigns for each RFM segment.
+Premium customers do not necessarily share identical product preferences. Historical purchasing behavior can be used to develop more relevant product recommendations and personalized retention campaigns for each RFM segment.
 
 - **Entry-Level Profile**
 
-    Accessories account for 51.34% of Promising segment revenue, making them a dominant product category within this segment. In contrast, New Customers generate their highest category revenue contributions from Pants (28.37%) and Jacket (27.88%).
+Accessories account for 51.34% of Promising segment revenue, making them a dominant product category within this segment. In contrast, New Customers generate their highest category revenue contributions from Pants (28.37%) and Jacket (27.88%).
 
 #### Why It Matters:
 
