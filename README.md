@@ -262,6 +262,8 @@ RFM metrics are computed from orders_cleaned and order_items_cleaned filtered to
 
 # Dashboard
 
+<video src="dashboard%201.mp4" controls="controls" width="100%"></video>
+
 # Key Findings
 
 ### 1. 6.4x Longer Recency Among Loyal Customers
