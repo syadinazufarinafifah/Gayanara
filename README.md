@@ -262,7 +262,7 @@ RFM metrics are computed from orders_cleaned and order_items_cleaned filtered to
 
 # Dashboard
 
-<video src="dashboard%201.mp4" controls="controls" width="100%"></video>
+https://github.com/user-attachments/assets/0f4e2f0f-51c5-444b-92f3-89a869c37752
 
 # Key Findings
 
