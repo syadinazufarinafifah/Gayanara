@@ -469,3 +469,7 @@ The program aims to develop early-stage customer relationships through relevant 
 | Success Threshold                   | An increase in the relevant repeat-purchase metric in the treatment group compared with the control group, evaluated based on effect size, statistical significance, and business relevance.   |
 | Exit Criteria — Scale Up            | Expand the program if the treatment group demonstrates a meaningful improvement in the relevant purchasing metric while maintaining acceptable AOV and other guardrail performance.            |
 | Exit Criteria — Reevaluate          | Reassess customer targeting, recommendation relevance, campaign timing, and promotional incentives if the observed improvement is not practically meaningful or guardrail metrics deteriorate. |
+
+#### Data Cleaning: https://colab.research.google.com/drive/12wrahblcBbr7MMwND4_VwqpBZABUlebS?usp=sharing
+#### MySQL Code (RFM & Satisfaction Analysis): https://drive.google.com/file/d/1peNgqVe7rdd0-e6lcqtnnyrAO3xWenyK/view?usp=sharing
+
