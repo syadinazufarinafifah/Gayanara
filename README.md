@@ -266,7 +266,7 @@ https://github.com/user-attachments/assets/0f4e2f0f-51c5-444b-92f3-89a869c37752
 
 # Key Findings
 
-### 1. 6.4x Longer Recency Among Loyal Customers
+### 1. 6.4x Longer Recency Among Loyal Customers, While Hibernating Dominates the Customer Base
 
 (A retention warning behind 46.4% of total revenue.)
 
@@ -293,11 +293,13 @@ Gayanara Fashion Store generates a significant portion of its revenue from high-
 
     Loyal Customers (108 customers) and Champions (72 customers) generate a combined revenue of **Rp407 million** **(46.4% of total revenue)**. However, Loyal Customers have a significantly higher average Recency of **146 days**, compared to only **23 days** for Champions. This 6.4-fold difference suggests that purchasing activity among Loyal Customers is considerably less recent, highlighting the need for proactive retention efforts before their engagement declines further.
 
+- **Hibernating represents the largest customer segment.**
+
+  With 174 customers (24.3% of the 717 RFM-segmented customers), Hibernating accounts for the largest share of GAYANARA's customer base, highlighting a substantial opportunity for customer reactivation.
+
 - **A substantial portion of revenue comes from potentially inactive customer segments.**
 
     At Risk, Can't Lose Them, and Hibernating customers collectively contribute **Rp270 million** **(30.7% of total revenue)**. This indicates that a considerable share of revenue is associated with segments requiring retention or reactivation strategies to protect existing customer value.
-
-**Note:** *The analysis emphasizes customer retention monitoring, not revenue loss estimation.*
 
 ### 2. 421 Days Between Orders, Yet Potential Loyalists Remain Recently Active
 
